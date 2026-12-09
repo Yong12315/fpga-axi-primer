@@ -35,7 +35,7 @@ AXI4-Lite 负责发命令，不负责搬采样。桥接模块负责给流数据�
 
 ## 图解与实测波形
 
-- [VALID/READY 握手](docs/01-handshake.md#对照官方握手原图)：直达 Arm、AMD 官方原图，配本机实测波形。
+- [VALID/READY 握手](docs/01-handshake.md#对照官方握手原图)：正文内嵌 AMD 官方图，配本机实测波形。
 - [Vivado XSim：AXI4-Lite 寄存器读写](docs/rtl-simulation.md)：AW/W 错拍、B/R 背压及部分字节写的实际波形。
 - [Vivado HLS：AXI4-Stream 写入内存](docs/hls-simulation.md)：从 C 仿真、综合、C/RTL 联合仿真到波形导出，附实际握手与写响应。
 

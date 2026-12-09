@@ -18,10 +18,17 @@
 
 ## 对照官方握手原图
 
+[![AMD PG109 图 1：AXI4-Stream 数据传输与 VALID/READY 握手](https://docs.amd.com/api/khub/maps/nITMTNocTnh68pN5wSEULw/resources/44~BlDOfYN0JlyZ7OHGOQQ-nITMTNocTnh68pN5wSEULw/content?v=c7236a1b16115d12)](https://docs.amd.com/r/en-US/pg109-xfft/Basic-Handshake)
+
+*来源：AMD PG109，Basic Handshake，图 1。正文直接引用 AMD 官方站点托管的原图，未重绘。*
+
+**先看 D1。** TVALID 拉高后，TREADY 还没拉高，D1、L1、U1 这组信息保持不变。沿红色虚线找到第一个 TVALID 和 TREADY 同为高的 ACLK 上升沿，那才是 D1 的交接点。后面两信号持续为高，D2、D3、D4 才能连续传输。
+
+Arm 手册的三种时序仍可作为补充对照：
+
 - **VALID 先到：**[Arm IHI 0051B 图 2-1（官方原图）](https://documentation-service.arm.com/static/64819f1516f0f201aa6b963c#page=18)。观察 TVALID 为高、TREADY 为低时，数据怎样保持到握手。
 - **READY 先到、两者同拍：**[Arm IHI 0051B 图 2-2 和图 2-3（官方原图）](https://documentation-service.arm.com/static/64819f1516f0f201aa6b963c#page=19)。提前表示能接收，不等于已经接收。
 - **通用 AXI 通道：**[Arm IHI 0022E 图 A3-2（官方原图）](https://documentation-service.arm.com/static/6425706579edab6d64fb6f54#page=39)。
-- **厂商 IP 对照：**[AMD PG109 Basic Handshake（官方原图）](https://docs.amd.com/r/en-US/pg109-xfft/Basic-Handshake)。
 
 ## 在实测波形上找握手
 

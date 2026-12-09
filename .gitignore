@@ -10,3 +10,4 @@ axi_tb
 /hls/probe/
 /axi_lite.vcd
 /hls/hls-cosim.vcd
+/build/

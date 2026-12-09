@@ -13,6 +13,8 @@ python -m unittest discover -s tests -v
 
 ## B. 跑 AXI4-Lite RTL 自检
 
+如果更习惯 GUI，先用 [Vivado 工程脚本](vivado-project.md) 生成并打开 XPR，再点击 Run Behavioral Simulation。命令行方式如下。
+
 Vivado 命令环境下，从仓库根目录执行（会生成仿真临时文件）：
 
 ~~~text

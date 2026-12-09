@@ -30,6 +30,7 @@ AXI4-Lite 负责发命令，不负责搬采样。桥接模块负责给流数据�
 
 `python examples/axi_dataflow.py` 打印一段带背压的搬运记录。
 `python -m unittest discover -s tests -v` 运行纯 Python 实验，无需 FPGA 工具。
+想直接在 Vivado 里点运行？从 [Vivado GUI 仿真工程](docs/vivado-project.md) 开始。
 另有可仿真的 [AXI4-Lite 示例](rtl/axi_lite_demo.sv) 和 [自检 testbench](rtl/tb_axi_lite_demo.sv)。
 
 ## 图解与实测波形

@@ -23,6 +23,8 @@
 
 ## 复现
 
+也可以先生成 [Vivado GUI 仿真工程](vivado-project.md)，然后在界面里运行并查看波形。
+
 在 Vivado 命令环境下，从仓库根目录运行：
 
 ~~~text

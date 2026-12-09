@@ -16,23 +16,19 @@
 
 **练习：**如果源端在边沿 2 后改成 C，会怎么样？接收端没接到 B，就会把 C 当成上一拍仍在等的数据。这不是合理的重试，而是发送端违反了保持规则。
 
-## 图解：三种顺序，都在同一个地方成交
+## 对照官方握手原图
 
-![VALID 先到、READY 先到、两者同拍的采样图](waves/guide-handshake-order.svg)
+- **VALID 先到：**[Arm IHI 0051B 图 2-1（官方原图）](https://documentation-service.arm.com/static/64819f1516f0f201aa6b963c#page=18)。观察 TVALID 为高、TREADY 为低时，数据怎样保持到握手。
+- **READY 先到、两者同拍：**[Arm IHI 0051B 图 2-2 和图 2-3（官方原图）](https://documentation-service.arm.com/static/64819f1516f0f201aa6b963c#page=19)。提前表示能接收，不等于已经接收。
+- **通用 AXI 通道：**[Arm IHI 0022E 图 A3-2（官方原图）](https://documentation-service.arm.com/static/6425706579edab6d64fb6f54#page=39)。
+- **厂商 IP 对照：**[AMD PG109 Basic Handshake（官方原图）](https://docs.amd.com/r/en-US/pg109-xfft/Basic-Handshake)。
 
-绿色列才是一次传输。比如第一栏的第 1、2 个上升沿，VALID 已经是 1，但 READY 仍是 0，因此数据还留在源端。第二栏说明 READY 可以先高，并不代表已经收到数据。
+## 在实测波形上找握手
 
-## 图解：最后一拍遇到背压
+![Vivado HLS / XSim 联合仿真的 AXI4-Stream 输入波形](waves/hls-axis-input.svg)
 
-![两拍数据的时序：末拍和 TLAST 在背压期间保持](waves/guide-stream-backpressure.svg)
+这张是 [Vivado HLS / XSim 联合仿真](hls-simulation.md) 实际捕获的波形。140 ns 已有首字和 TVALID，但两者同时为高的第一个采样边沿是 **155 ns**。先数图里的实际成交边沿，再对照官方图理解为什么不能只数 TVALID 为高的周期。
 
-先顺着 E2 和 E5 的虚线读信号，再回答：E3、E4 虽然 TLAST=1，为什么包还没结束？因为 TLAST 和数据属于同一拍，也必须等两信号同时为 1 的边沿。
+这次实测接口按固定长度搬运，没有 TLAST。上面的末拍练习是启用 TLAST 时的另一种用法。
 
-这两张是本仓库原创教学图，使用独立的示例数据，不是手册截图，也不是实测波形。可以打开官方原图对照：
-
-- [Arm IHI 0051B 图 2-1：TVALID 先到](https://documentation-service.arm.com/static/64819f1516f0f201aa6b963c#page=18)
-- [Arm IHI 0051B 图 2-2、图 2-3：TREADY 先到、两者同拍](https://documentation-service.arm.com/static/64819f1516f0f201aa6b963c#page=19)
-- [Arm IHI 0022E 图 A3-2：通用 AXI 通道的 VALID 先到](https://documentation-service.arm.com/static/6425706579edab6d64fb6f54#page=39)
-- [AMD PG109 的 AXI4-Stream 握手图](https://docs.amd.com/r/en-US/pg109-xfft/Basic-Handshake)
-
-接着看：[AXI4-Lite 寄存器读写](02-axi4-lite.md) · [本机 XSim 的真实波形](rtl-simulation.md) · [本机 HLS 的真实波形](hls-simulation.md)。
+接着看：[AXI4-Lite 寄存器读写](02-axi4-lite.md) · [XSim 实测读写波形](rtl-simulation.md)。

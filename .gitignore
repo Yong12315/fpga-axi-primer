@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+xsim.dir/
+.Xil/
+*.log
+*.jou
+*.pb
+*.wdb
+axi_tb
+/hls/probe/

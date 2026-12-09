@@ -12,6 +12,12 @@
 
 `axis off` 在该版本仍选择 AXI4-Stream；`off` 是流接口信号不插寄存器，不是关闭 AXIS。没有 `TLAST` 不妨碍按已知长度搬运：这里由参数 `n=5` 决定处理多少个字，AXI4 写通道仍独立使用 `WLAST` 标记突发末拍。
 
+## Vivado XSim 波形窗口实拍
+
+![Vivado XSim 2018.3 原生波形窗口：AXI4-Stream 输入与 AXI4 写内存](waves/hls-xsim-waveform.png)
+
+截图来自本机 Vivado HLS C/RTL 联合仿真的 XSim 波形窗口。波形从流端的 TVALID/TREADY 开始，依次可以看到写地址、写数据、末拍 WLAST、BVALID 写响应与 ap_done。部分总线数据在窄拍内自动缩写，完整数值以本页下方的同次实测 SVG 和 VCD 为准。
+
 ## 实测波形：同一时间轴上的两端
 
 ![AXI4-Stream 输入：155 到 195 ns 的五个接收边沿](waves/hls-axis-input.svg)

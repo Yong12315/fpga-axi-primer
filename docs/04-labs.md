@@ -1,4 +1,6 @@
-# 4. 动手：从三个观察点找到问题
+# 4. 动手：自己数一数，到底传了几拍？
+
+没装 Vivado，先跑 A；想看真实 RTL 波形，直接选 B。C 专门回答旧版 HLS 的 `axis off` 到底会生成什么，最后的表留着上板排错用。
 
 ## A. 跑数据搬运模型
 
@@ -9,23 +11,13 @@ python examples/axi_dataflow.py
 python -m unittest discover -s tests -v
 ~~~
 
-静态内存模型以字节为单位，从一个地址读 6 个字节，经 32 位流口写入另一个地址。预期 2 次有效握手：第一拍 TKEEP=1111，第二拍 TKEEP=0011、TLAST=1。在测试中还有故意插入的背压、空传输拒绝、错误包尾和写越界。模型每拍直接读写 Python 缓冲，只用于观察数据、包尾和字节数量；**没有模拟 AXI 地址/响应通道、突发、缓存或真实 DDR 时序**。
+假设只搬 6 个字节，但流口每拍最多带 4 个字节。跑之前猜一下：要握手几次？答案是两次。第一拍满 4 个字节（`TKEEP = 1111`），第二拍只剩 2 个（`TKEEP = 0011`），顺便用 `TLAST = 1` 告诉你到包尾了。在测试中还有故意插入的背压、空传输拒绝、错误包尾和写越界。模型每拍直接读写 Python 缓冲，只用于观察数据、包尾和字节数量；**没有模拟 AXI 地址/响应通道、突发、缓存或真实 DDR 时序**。
 
-## B. 跑 AXI4-Lite RTL 自检
+## B. 跑 Vivado 官方 AXI4-Lite 模板
 
-如果更习惯 GUI，先用 [Vivado 工程脚本](vivado-project.md) 生成并打开 XPR，再点击 Run Behavioral Simulation。命令行方式如下。
+从 [Vivado 工程入口](vivado-project.md) 生成并打开工程。想知道外设是先收地址还是一起收？打开波形只看四根线：`AWVALID/AWREADY` 和 `WVALID/WREADY`。再看 `BREADY` 为 0 时，写响应有没有留在总线上。
 
-Vivado 命令环境下，从仓库根目录执行（会生成仿真临时文件）：
-
-~~~text
-xvlog -sv rtl/axi_lite_demo.sv rtl/tb_axi_lite_demo.sv
-xelab tb_axi_lite_demo -s axi_lite_tb
-xsim axi_lite_tb -runall
-~~~
-
-看到 `PASS: AXI4-Lite register lab` 为通过。若用 Icarus Verilog，可用 `iverilog -g2012 -s tb_axi_lite_demo -o axi_tb rtl/axi_lite_demo.sv rtl/tb_axi_lite_demo.sv` 后运行 `vvp axi_tb`。
-
-先用测试里的波形追一次 AW 先到、一次 W 先到。然后观察 BREADY 或 RREADY 为 0 时，响应能否保持不变。样例为同一个时钟域、32 位、每个方向一次未完成事务的寄存器外设；不能当作高吞吐 interconnect。
+仿真通过会打印 `PASS: generated AMD AXI4-Lite template` 开头的消息。和[实际抓波](rtl-simulation.md)对照一次，就能看清「发出请求」与「外设接收」是两个不同的时刻。
 
 ## C. 验证旧版 HLS 的 `axis off`
 

@@ -1,6 +1,5 @@
 """Render two AXI4-Lite teaching panels directly from an XSim VCD."""
 
-import argparse
 from bisect import bisect_left, bisect_right
 from dataclasses import dataclass, field
 from html import escape
@@ -170,58 +169,4 @@ def svg_panel(destination, waves, title, subtitle, lanes, start, end, markers,
 
     e.extend([text(30, height - 24, takeaway, size=12, weight=600),
               '</svg>'])
-    destination.write_text("\n".join(e) + "\n", encoding="utf-8")
-
-
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("vcd", type=Path)
-    parser.add_argument("output", type=Path)
-    args = parser.parse_args()
-    w = read_vcd(args.vcd)
-    args.output.mkdir(parents=True, exist_ok=True)
-    events = {c: handshake(w, c) for c in ("aw", "w", "b", "ar", "r")}
-    aw0, w0, b0 = (events[c][0] for c in ("aw", "w", "b"))
-    assert aw0 < w0 < b0
-    assert number(w, "wdata", w0) == 0x11223344 and number(w, "wstrb", w0) == 15
-    assert number(w, "bresp", b0) == 0
-    bv0 = next(t for t, v in zip(w["bvalid"].times, w["bvalid"].values)
-               if w0 < t < b0 and v == "1")
-    rdy0 = next(t for t, v in zip(w["bready"].times, w["bready"].values)
-                if bv0 < t < b0 and v == "1")
-    svg_panel(args.output / "rtl-axi-lite-write.svg", w,
-              "Write: address first, data later",
-              "One transaction / sampled at rising ACLK edges",
-              ["aclk", "awvalid", "awready", "awaddr", "wvalid", "wready",
-               "wdata", "wstrb", "bvalid", "bready", "bresp"],
-              int(aw0) - 15, int(b0) + 15,
-              [(aw0, "AW", "aw"), (w0, "W", "w"), (b0, "B", "b")],
-              [(bv0, rdy0, "BVALID held while BREADY = 0", "b")],
-              "AW captures address only. W completes the write payload. B transfers only when BVALID and BREADY are high at a rising edge.")
-
-    w1 = next(t for t in events["w"] if number(w, "wstrb", t) == 5)
-    aw1 = next(t for t in events["aw"] if t > w1)
-    b1 = next(t for t in events["b"] if t > aw1)
-    ar1 = next(t for t in events["ar"] if t > b1)
-    r1 = next(t for t in events["r"] if t > ar1)
-    assert number(w, "wdata", w1) == 0x00AA0055
-    assert number(w, "rdata", r1) == 0x11AA3355 and number(w, "rresp", r1) == 0
-    rr1 = next(t for t, v in zip(w["rready"].times, w["rready"].values)
-               if ar1 < t < r1 and v == "1")
-    svg_panel(args.output / "rtl-axi-lite-readback.svg", w,
-              "Partial write and readback",
-              "W arrives before AW; read data holds under backpressure",
-              ["aclk", "wvalid", "wready", "wdata", "wstrb", "awvalid",
-               "awready", "bvalid", "bready", "arvalid", "arready", "rvalid",
-               "rready", "rdata", "rresp"],
-              int(w1) - 15, int(r1) + 15,
-              [(w1, "W", "w"), (aw1, "AW", "aw"), (b1, "B", "b"),
-               (ar1, "AR", "ar"), (r1, "R", "r")],
-              [(ar1, rr1, "RVALID held while RREADY = 0", "r")],
-              "WSTRB 0101 updates byte lanes 0 and 2: 0x11223344 becomes 0x11AA3355.")
-    print(f"PASS: AW={aw0:g}, W={w0:g}, B={b0:g}; W={w1:g}, AW={aw1:g}, "
-          f"B={b1:g}, AR={ar1:g}, R={r1:g} ns; readback=0x11AA3355")
-
-
-if __name__ == "__main__":
-    main()
+    destination.write_text("\n".join(e) + "\n", encoding="utf-8", newline="\n")

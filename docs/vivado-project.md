@@ -1,31 +1,29 @@
-# Vivado GUI：打开项目直接看波形
+# Vivado GUI：用官方模板跑一次寄存器读写
 
-仓库提供一个可复现的 Vivado 工程，不用先手工添加 RTL。脚本建的是 **AXI4-Lite 寄存器教学项目**；不是原工程，也不需要连接板卡。
+想亲手看一次「写地址比写数据更早出现」？这个实验用 Vivado 自带的 **AXI4-Lite 外设模板**做被测模块，外加仓库里的自检 testbench。不用接板，也不用手工把源码一个个加进去。
 
-## 1. 打开工程
+## 1. 生成并打开工程
 
-确认已经安装 Vivado 和 Zynq-7000 器件支持（示例器件为 XC7Z020）。在 Vivado GUI 的 **Tcl Console** 中执行：
+在装有 Zynq-7000 器件支持的 Vivado 中，先关闭其它工程，再在 **Tcl Console** 执行：
 
 ~~~tcl
 source {<仓库目录>/scripts/create_vivado_project.tcl}
 ~~~
 
-把花括号中的占位路径换成真实路径。例如，Tcl Console 已在仓库根目录时，可以直接执行 `source scripts/create_vivado_project.tcl`。如果有其他工程打开，先关闭它；脚本不会自动关闭已有项目。
+路径用斜杠 `/`。脚本会生成并打开 `build/amd-axi-lite-lab/project/amd_axi_lite.xpr`；下次执行会重开这个工程。默认器件为 XC7Z020，工程和生成文件都在仓库的 `build/` 目录。
 
-也可以从 Vivado 命令环境在仓库根目录运行：
+想手动走同一类官方流程，可以在 Vivado 的 **Tools** 菜单启动 IP 打包向导，选择新建 AXI4 外设，添加一个 AXI4-Lite 从接口，数据宽度 32 位，四个寄存器。详见 [AMD UG1118：新建 AXI4 外设](https://docs.amd.com/r/2025.2-English/ug1118-vivado-creating-packaging-custom-ip/Creating-a-New-AXI4-Peripheral)。脚本调用 Vivado 的外设生成命令；生成的 HDL 不随仓库分发。
+
+在 Vivado 2018.3，打开生成目录 `build/amd-axi-lite-lab/ip/amd_lite_demo_1.0/hdl/`，会看到外层的 `amd_lite_demo_v1_0.v`，以及真正处理寄存器读写的 `amd_lite_demo_v1_0_S00_AXI.v`。刚开始只看后者，找 `slv_reg0` 和 `S_AXI_WSTRB`。
+
+## 2. 点击仿真，先找四根线
+
+在 **Flow Navigator → Simulation → Run Simulation → Run Behavioral Simulation** 打开波形。先在 `tb_amd_axi_lite` 层找 `awvalid`、`awready`、`wvalid`、`wready`。按时间顺序看：地址什么时候出现？哪一拍外设才真正把它收下？
+
+终端看到以下消息就通过。实验实测于 **Vivado/XSim 2018.3**：
 
 ~~~text
-vivado -mode batch -source scripts/create_vivado_project.tcl
+PASS: generated AMD AXI4-Lite template, full and partial write, B/R backpressure
 ~~~
 
-脚本在 `build/vivado-axi-lite/` 生成 `axi_lite_lab.xpr`，把设计和 testbench 副本放在这个生成目录内。以后打开这个 XPR 即可，也可以再次执行脚本来重开它。若要用修改后的仓库源码重新生成，先关闭项目，把整个生成目录挪到别处留档，再运行脚本。生成目录不是需要提交的仓库内容。
-
-## 2. 开始仿真
-
-1. 左侧 **Flow Navigator → Simulation → Run Simulation → Run Behavioral Simulation**。项目已设置设计顶层 `axi_lite_demo`、仿真顶层 `tb_axi_lite_demo`，仿真器是 XSim。
-2. 在 **Tcl Console** 看结果：`PASS: AXI4-Lite register lab`。在已测环境中，testbench 于 **620 ns** 主动结束。打开波形后可用 **Zoom Fit** 看完整时间段。
-3. 若 Wave 窗口里还没有要看的信号，在 **Scopes** 选择 `tb_axi_lite_demo`，从 **Objects** 选中信号右键 **Add to Wave Window**。重跑用 **Restart**，再点 **Run All**。
-
-建议首轮只看 `AWVALID/AWREADY`、`WVALID/WREADY`、`BVALID/BREADY` 和 ACLK。找到三个握手边沿后，再看 WSTRB、RDATA。带时间标注的对照见 [Vivado 实测波形](rtl-simulation.md)。
-
-本流程用本机 **Vivado 2018.3** 在项目模式完成创建、重开和行为仿真。无需综合或实现，也没有上板验证。
+[对照本次仿真的波形和读回值](rtl-simulation.md)。测试覆盖一次只发一笔的基础读写、字节使能及 B/R 等待；不是整套 AXI4-Lite 一致性验证，也不是上板结果。

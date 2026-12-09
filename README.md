@@ -32,6 +32,12 @@ AXI4-Lite 负责发命令，不负责搬采样。桥接模块负责给流数据�
 `python -m unittest discover -s tests -v` 运行纯 Python 实验，无需 FPGA 工具。
 另有可仿真的 [AXI4-Lite 示例](rtl/axi_lite_demo.sv) 和 [自检 testbench](rtl/tb_axi_lite_demo.sv)。
 
+## 图解与实测波形
+
+- [三种 VALID/READY 握手顺序与末拍背压](docs/01-handshake.md#图解三种顺序都在同一个地方成交)：原创教学图，链接可直达 Arm、AMD 官方图。
+- [Vivado XSim：AXI4-Lite 寄存器读写](docs/rtl-simulation.md)：AW/W 错拍、B/R 背压及部分字节写的实际波形。
+- [Vivado HLS：AXI4-Stream 写入内存](docs/hls-simulation.md)：从 C 仿真、综合、C/RTL 联合仿真到波形导出，附实际握手与写响应。
+
 本仓库依据已有的 AXI-Lite 寄存器和双向搬运材料重写通用示例。原工程文件、设备地址和算法没有纳入。教学模型不代替协议规范或具体 IP 手册。
 
 ### 规范与厂商资料

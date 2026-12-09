@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 749" role="img" aria-label="Partial write and readback">
+<rect x="0.0" y="0.0" width="1100.0" height="749.0" fill="#f2f6fa" rx="15"/>
+<rect x="14.0" y="14.0" width="1072.0" height="721.0" fill="#ffffff" rx="12"/>
+<text x="29.0" y="39.0" fill="#4d6074" font-family="system-ui, sans-serif" font-size="11" font-weight="700" text-anchor="start">FPGA / AXI4-LITE</text>
+<text x="29.0" y="66.0" fill="#17283c" font-family="system-ui, sans-serif" font-size="24" font-weight="700" text-anchor="start">Partial write and readback</text>
+<text x="29.0" y="88.0" fill="#4d6074" font-family="system-ui, sans-serif" font-size="13" font-weight="400" text-anchor="start">W arrives before AW; read data holds under backpressure</text>
+<text x="1070.0" y="39.0" fill="#4d6074" font-family="ui-monospace, monospace" font-size="11" font-weight="700" text-anchor="end">VIVADO XSIM 2018.3</text>
+<rect x="22.0" y="132.0" width="1048.0" height="35.0" fill="#f8fafc" rx="0"/>
+<rect x="22.0" y="202.0" width="1048.0" height="35.0" fill="#f8fafc" rx="0"/>
+<rect x="22.0" y="272.0" width="1048.0" height="35.0" fill="#f8fafc" rx="0"/>
+<rect x="22.0" y="342.0" width="1048.0" height="35.0" fill="#f8fafc" rx="0"/>
+<rect x="22.0" y="412.0" width="1048.0" height="35.0" fill="#f8fafc" rx="0"/>
+<rect x="22.0" y="482.0" width="1048.0" height="35.0" fill="#f8fafc" rx="0"/>
+<rect x="22.0" y="552.0" width="1048.0" height="35.0" fill="#f8fafc" rx="0"/>
+<rect x="22.0" y="622.0" width="1048.0" height="35.0" fill="#f8fafc" rx="0"/>
+<line x1="132.0" x2="132.0" y1="132" y2="657" stroke="#e0e7ef"/>
+<text x="132.0" y="675.0" fill="#4d6074" font-family="ui-monospace, monospace" font-size="11" font-weight="400" text-anchor="middle">260</text>
+<line x1="184.1" x2="184.1" y1="132" y2="657" stroke="#e0e7ef"/>
+<text x="184.1" y="675.0" fill="#4d6074" font-family="ui-monospace, monospace" font-size="11" font-weight="400" text-anchor="middle">270</text>
+<line x1="236.2" x2="236.2" y1="132" y2="657" stroke="#e0e7ef"/>
+<text x="236.2" y="675.0" fill="#4d6074" font-family="ui-monospace, monospace" font-size="11" font-weight="400" text-anchor="middle">280</text>
+<line x1="288.3" x2="288.3" y1="132" y2="657" stroke="#e0e7ef"/>
+<text x="288.3" y="675.0" fill="#4d6074" font-family="ui-monospace, monospace" font-size="11" font-weight="400" text-anchor="middle">290</text>
+<line x1="340.4" x2="340.4" y1="132" y2="657" stroke="#e0e7ef"/>
+<text x="340.4" y="675.0" fill="#4d6074" font-family="ui-monospace, monospace" font-size="11" font-weight="400" text-anchor="middle">300</text>
+<line x1="392.6" x2="392.6" y1="132" y2="657" stroke="#e0e7ef"/>
+<text x="392.6" y="675.0" fill="#4d6074" font-family="ui-monospace, monospace" font-size="11" font-weight="400" text-anchor="middle">310</text>
+<line x1="444.7" x2="444.7" y1="132" y2="657" stroke="#e0e7ef"/>
+<text x="444.7" y="675.0" fill="#4d6074" font-family="ui-monospace, monospace" font-size="11" font-weight="400" text-anchor="middle">320</text>
+<line x1="496.8" x2="496.8" y1="132" y2="657" stroke="#e0e7ef"/>
+<text x="496.8" y="675.0" fill="#4d6074" font-family="ui-monospace, monospace" font-size="11" font-weight="400" text-anchor="middle">330</text>
+<line x1="548.9" x2="548.9" y1="132" y2="657" stroke="#e0e7ef"/>
+<text x="548.9" y="675.0" fill="#4d6074" font-family="ui-monospace, monospace" font-size="11" font-weight="400" text-anchor="middle">340</text>
+<line x1="601.0" x2="601.0" y1="132" y2="657" stroke="#e0e7ef"/>
+<text x="601.0" y="675.0" fill="#4d6074" font-family="ui-monospace, monospace" font-size="11" font-weight="400" text-anchor="middle">350</text>
+<line x1="653.1" x2="653.1" y1="132" y2="657" stroke="#e0e7ef"/>
+<text x="653.1" y="675.0" fill="#4d6074" font-family="ui-monospace, monospace" font-size="11" font-weight="400" text-anchor="middle">360</text>
+<line x1="705.2" x2="705.2" y1="132" y2="657" stroke="#e0e7ef"/>
+<text x="705.2" y="675.0" fill="#4d6074" font-family="ui-monospace, monospace" font-size="11" font-weight="400" text-anchor="middle">370</text>
+<line x1="757.3" x2="757.3" y1="132" y2="657" stroke="#e0e7ef"/>
+<text x="757.3" y="675.0" fill="#4d6074" font-family="ui-monospace, monospace" font-size="11" font-weight="400" text-anchor="middle">380</text>
+<line x1="809.4" x2="809.4" y1="132" y2="657" stroke="#e0e7ef"/>
+<text x="809.4" y="675.0" fill="#4d6074" font-family="ui-monospace, monospace" font-size="11" font-weight="400" text-anchor="middle">390</text>
+<line x1="861.6" x2="861.6" y1="132" y2="657" stroke="#e0e7ef"/>
+<text x="861.6" y="675.0" fill="#4d6074" font-family="ui-monospace, monospace" font-size="11" font-weight="400" text-anchor="middle">400</text>
+<line x1="913.7" x2="913.7" y1="132" y2="657" stroke="#e0e7ef"/>
+<text x="913.7" y="675.0" fill="#4d6074" font-family="ui-monospace, monospace" font-size="11" font-weight="400" text-anchor="middle">410</text>
+<line x1="965.8" x2="965.8" y1="132" y2="657" stroke="#e0e7ef"/>
+<text x="965.8" y="675.0" fill="#4d6074" font-family="ui-monospace, monospace" font-size="11" font-weight="400" text-anchor="middle">420</text>
+<line x1="1017.9" x2="1017.9" y1="132" y2="657" stroke="#e0e7ef"/>
+<text x="1017.9" y="675.0" fill="#4d6074" font-family="ui-monospace, monospace" font-size="11" font-weight="400" text-anchor="middle">430</text>
+<line x1="1070.0" x2="1070.0" y1="132" y2="657" stroke="#e0e7ef"/>
+<text x="1070.0" y="675.0" fill="#4d6074" font-family="ui-monospace, monospace" font-size="11" font-weight="400" text-anchor="middle">440</text>
+<text x="1070.0" y="695.0" fill="#4d6074" font-family="system-ui, sans-serif" font-size="11" font-weight="400" text-anchor="end">Time / ns</text>
+<rect x="783.4" y="132.0" width="182.4" height="525.0" fill="#e4f4ef" rx="2"/>
+<text x="874.6" y="696.0" fill="#087c73" font-family="system-ui, sans-serif" font-size="11" font-weight="600" text-anchor="middle">RVALID held while RREADY = 0</text>
+<line x1="210.2" x2="210.2" y1="121" y2="657" stroke="#087c73" stroke-dasharray="4 4"/>
+<rect x="190.2" y="105.0" width="40.0" height="17.0" fill="#087c73" rx="5"/>
+<text x="210.2" y="117.0" fill="#fff" font-family="ui-monospace, monospace" font-size="10" font-weight="700" text-anchor="middle">W</text>
+<line x1="418.6" x2="418.6" y1="121" y2="657" stroke="#9a520f" stroke-dasharray="4 4"/>
+<rect x="398.6" y="105.0" width="40.0" height="17.0" fill="#9a520f" rx="5"/>
+<text x="418.6" y="117.0" fill="#fff" font-family="ui-monospace, monospace" font-size="10" font-weight="700" text-anchor="middle">AW</text>
+<line x1="679.2" x2="679.2" y1="121" y2="657" stroke="#6945a8" stroke-dasharray="4 4"/>
+<rect x="659.2" y="105.0" width="40.0" height="17.0" fill="#6945a8" rx="5"/>
+<text x="679.2" y="117.0" fill="#fff" font-family="ui-monospace, monospace" font-size="10" font-weight="700" text-anchor="middle">B</text>
+<line x1="783.4" x2="783.4" y1="121" y2="657" stroke="#9a520f" stroke-dasharray="4 4"/>
+<rect x="763.4" y="105.0" width="40.0" height="17.0" fill="#9a520f" rx="5"/>
+<text x="783.4" y="117.0" fill="#fff" font-family="ui-monospace, monospace" font-size="10" font-weight="700" text-anchor="middle">AR</text>
+<line x1="991.8" x2="991.8" y1="121" y2="657" stroke="#087c73" stroke-dasharray="4 4"/>
+<rect x="971.8" y="105.0" width="40.0" height="17.0" fill="#087c73" rx="5"/>
+<text x="991.8" y="117.0" fill="#fff" font-family="ui-monospace, monospace" font-size="10" font-weight="700" text-anchor="middle">R</text>
+<text x="30.0" y="153.5" fill="#536779" font-family="ui-monospace, monospace" font-size="12" font-weight="700" text-anchor="start">ACLK</text>
+<path d="M132.0 157.5 V157.5 H158.1 V141.5 H184.1 V157.5 H210.2 V141.5 H236.2 V157.5 H262.3 V141.5 H288.3 V157.5 H314.4 V141.5 H340.4 V157.5 H366.5 V141.5 H392.6 V157.5 H418.6 V141.5 H444.7 V157.5 H470.7 V141.5 H496.8 V157.5 H522.8 V141.5 H548.9 V157.5 H574.9 V141.5 H601.0 V157.5 H627.1 V141.5 H653.1 V157.5 H679.2 V141.5 H705.2 V157.5 H731.3 V141.5 H757.3 V157.5 H783.4 V141.5 H809.4 V157.5 H835.5 V141.5 H861.6 V157.5 H887.6 V141.5 H913.7 V157.5 H939.7 V141.5 H965.8 V157.5 H991.8 V141.5 H1017.9 V157.5 H1043.9 V141.5 H1070.0" fill="none" stroke="#536779" stroke-width="2" stroke-linejoin="round"/>
+<text x="30.0" y="188.5" fill="#087c73" font-family="ui-monospace, monospace" font-size="12" font-weight="700" text-anchor="start">WVALID</text>
+<path d="M132.0 192.5 V192.5 H184.1 V176.5 H236.2 V192.5 H1070.0" fill="none" stroke="#087c73" stroke-width="2" stroke-linejoin="round"/>
+<text x="30.0" y="223.5" fill="#087c73" font-family="ui-monospace, monospace" font-size="12" font-weight="700" text-anchor="start">WREADY</text>
+<path d="M132.0 211.5 V211.5 H210.2 V227.5 H679.2 V211.5 H1070.0" fill="none" stroke="#087c73" stroke-width="2" stroke-linejoin="round"/>
+<text x="30.0" y="258.5" fill="#087c73" font-family="ui-monospace, monospace" font-size="12" font-weight="700" text-anchor="start">WDATA</text>
+<polygon points="132.0,254.5 137.0,245.5 179.1,245.5 184.1,254.5 179.1,263.5 137.0,263.5" fill="#ffffff" stroke="#087c73" stroke-width="1.3"/>
+<polygon points="184.1,254.5 189.1,245.5 1065.0,245.5 1070.0,254.5 1065.0,263.5 189.1,263.5" fill="#ffffff" stroke="#087c73" stroke-width="1.3"/>
+<text x="627.1" y="258.5" fill="#087c73" font-family="ui-monospace, monospace" font-size="11" font-weight="600" text-anchor="middle">0x00AA0055</text>
+<text x="30.0" y="293.5" fill="#087c73" font-family="ui-monospace, monospace" font-size="12" font-weight="700" text-anchor="start">WSTRB</text>
+<polygon points="132.0,289.5 137.0,280.5 179.1,280.5 184.1,289.5 179.1,298.5 137.0,298.5" fill="#ffffff" stroke="#087c73" stroke-width="1.3"/>
+<text x="158.1" y="293.5" fill="#087c73" font-family="ui-monospace, monospace" font-size="11" font-weight="600" text-anchor="middle">1111</text>
+<polygon points="184.1,289.5 189.1,280.5 1065.0,280.5 1070.0,289.5 1065.0,298.5 189.1,298.5" fill="#ffffff" stroke="#087c73" stroke-width="1.3"/>
+<text x="627.1" y="293.5" fill="#087c73" font-family="ui-monospace, monospace" font-size="11" font-weight="600" text-anchor="middle">0101</text>
+<text x="30.0" y="328.5" fill="#9a520f" font-family="ui-monospace, monospace" font-size="12" font-weight="700" text-anchor="start">AWVALID</text>
+<path d="M132.0 332.5 V332.5 H392.6 V316.5 H444.7 V332.5 H1070.0" fill="none" stroke="#9a520f" stroke-width="2" stroke-linejoin="round"/>
+<text x="30.0" y="363.5" fill="#9a520f" font-family="ui-monospace, monospace" font-size="12" font-weight="700" text-anchor="start">AWREADY</text>
+<path d="M132.0 351.5 V351.5 H418.6 V367.5 H679.2 V351.5 H1070.0" fill="none" stroke="#9a520f" stroke-width="2" stroke-linejoin="round"/>
+<text x="30.0" y="398.5" fill="#6945a8" font-family="ui-monospace, monospace" font-size="12" font-weight="700" text-anchor="start">BVALID</text>
+<path d="M132.0 402.5 V402.5 H470.7 V386.5 H679.2 V402.5 H1070.0" fill="none" stroke="#6945a8" stroke-width="2" stroke-linejoin="round"/>
+<text x="30.0" y="433.5" fill="#6945a8" font-family="ui-monospace, monospace" font-size="12" font-weight="700" text-anchor="start">BREADY</text>
+<path d="M132.0 437.5 V437.5 H653.1 V421.5 H705.2 V437.5 H1070.0" fill="none" stroke="#6945a8" stroke-width="2" stroke-linejoin="round"/>
+<text x="30.0" y="468.5" fill="#9a520f" font-family="ui-monospace, monospace" font-size="12" font-weight="700" text-anchor="start">ARVALID</text>
+<path d="M132.0 472.5 V472.5 H757.3 V456.5 H809.4 V472.5 H1070.0" fill="none" stroke="#9a520f" stroke-width="2" stroke-linejoin="round"/>
+<text x="30.0" y="503.5" fill="#9a520f" font-family="ui-monospace, monospace" font-size="12" font-weight="700" text-anchor="start">ARREADY</text>
+<path d="M132.0 491.5 V491.5 H783.4 V507.5 H991.8 V491.5 H1070.0" fill="none" stroke="#9a520f" stroke-width="2" stroke-linejoin="round"/>
+<text x="30.0" y="538.5" fill="#087c73" font-family="ui-monospace, monospace" font-size="12" font-weight="700" text-anchor="start">RVALID</text>
+<path d="M132.0 542.5 V542.5 H783.4 V526.5 H991.8 V542.5 H1070.0" fill="none" stroke="#087c73" stroke-width="2" stroke-linejoin="round"/>
+<text x="30.0" y="573.5" fill="#087c73" font-family="ui-monospace, monospace" font-size="12" font-weight="700" text-anchor="start">RREADY</text>
+<path d="M132.0 577.5 V577.5 H965.8 V561.5 H1017.9 V577.5 H1070.0" fill="none" stroke="#087c73" stroke-width="2" stroke-linejoin="round"/>
+<text x="30.0" y="608.5" fill="#087c73" font-family="ui-monospace, monospace" font-size="12" font-weight="700" text-anchor="start">RDATA</text>
+<polygon points="132.0,604.5 137.0,595.5 778.4,595.5 783.4,604.5 778.4,613.5 137.0,613.5" fill="#ffffff" stroke="#087c73" stroke-width="1.3"/>
+<text x="457.7" y="608.5" fill="#087c73" font-family="ui-monospace, monospace" font-size="11" font-weight="600" text-anchor="middle">0x11223344</text>
+<polygon points="783.4,604.5 788.4,595.5 1065.0,595.5 1070.0,604.5 1065.0,613.5 788.4,613.5" fill="#ffffff" stroke="#087c73" stroke-width="1.3"/>
+<text x="926.7" y="608.5" fill="#087c73" font-family="ui-monospace, monospace" font-size="11" font-weight="600" text-anchor="middle">0x11AA3355</text>
+<text x="30.0" y="643.5" fill="#087c73" font-family="ui-monospace, monospace" font-size="12" font-weight="700" text-anchor="start">RRESP</text>
+<polygon points="132.0,639.5 137.0,630.5 1065.0,630.5 1070.0,639.5 1065.0,648.5 137.0,648.5" fill="#ffffff" stroke="#087c73" stroke-width="1.3"/>
+<text x="601.0" y="643.5" fill="#087c73" font-family="ui-monospace, monospace" font-size="11" font-weight="600" text-anchor="middle">OKAY</text>
+<text x="30.0" y="725.0" fill="#17283c" font-family="system-ui, sans-serif" font-size="12" font-weight="600" text-anchor="start">WSTRB 0101 updates byte lanes 0 and 2: 0x11223344 becomes 0x11AA3355.</text>
+</svg>

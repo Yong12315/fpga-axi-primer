@@ -16,4 +16,23 @@
 
 **练习：**如果源端在边沿 2 后改成 C，会怎么样？接收端没接到 B，就会把 C 当成上一拍仍在等的数据。这不是合理的重试，而是发送端违反了保持规则。
 
-下一章：[AXI4-Lite 寄存器读写](02-axi4-lite.md)。
+## 图解：三种顺序，都在同一个地方成交
+
+![VALID 先到、READY 先到、两者同拍的采样图](waves/guide-handshake-order.svg)
+
+绿色列才是一次传输。比如第一栏的第 1、2 个上升沿，VALID 已经是 1，但 READY 仍是 0，因此数据还留在源端。第二栏说明 READY 可以先高，并不代表已经收到数据。
+
+## 图解：最后一拍遇到背压
+
+![两拍数据的时序：末拍和 TLAST 在背压期间保持](waves/guide-stream-backpressure.svg)
+
+先顺着 E2 和 E5 的虚线读信号，再回答：E3、E4 虽然 TLAST=1，为什么包还没结束？因为 TLAST 和数据属于同一拍，也必须等两信号同时为 1 的边沿。
+
+这两张是本仓库原创教学图，使用独立的示例数据，不是手册截图，也不是实测波形。可以打开官方原图对照：
+
+- [Arm IHI 0051B 图 2-1：TVALID 先到](https://documentation-service.arm.com/static/64819f1516f0f201aa6b963c#page=18)
+- [Arm IHI 0051B 图 2-2、图 2-3：TREADY 先到、两者同拍](https://documentation-service.arm.com/static/64819f1516f0f201aa6b963c#page=19)
+- [Arm IHI 0022E 图 A3-2：通用 AXI 通道的 VALID 先到](https://documentation-service.arm.com/static/6425706579edab6d64fb6f54#page=39)
+- [AMD PG109 的 AXI4-Stream 握手图](https://docs.amd.com/r/en-US/pg109-xfft/Basic-Handshake)
+
+接着看：[AXI4-Lite 寄存器读写](02-axi4-lite.md) · [本机 XSim 的真实波形](rtl-simulation.md) · [本机 HLS 的真实波形](hls-simulation.md)。

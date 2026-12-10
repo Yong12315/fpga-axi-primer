@@ -37,6 +37,56 @@
 
 **写响应不是任务完成。** 对控制寄存器的写事务有了响应，并不表示外设算法或 DMA 已经跑完；另看目标 IP 定义的完成状态、中断或队列回报。CPU 内存屏障也不替代完成信号。
 
+## 工程实例中的寄存器读写
+
+下面两张图来自 Vivado XSim 2018.3 对工程寄存器模块的仿真。被测模块使用修改自 Xilinx AXI4-Lite 模板的原始 Verilog。独立 testbench 先写 `0x04`，再读 `0x00`，并延迟拉高 `BREADY` 和 `RREADY` 来观察响应等待。[原工程 Verilog](../examples/project-axi-lite/rtl/DroneID_axi_reg_S.v) · [自检 testbench](../examples/project-axi-lite/tb_project_axi_lite.sv)
+
+### 写寄存器 `0x04`
+
+![工程 AXI4-Lite 寄存器写仿真，105 ns 接收地址和数据，145 ns 接收写响应](waves/project-axi-lite-write.svg)
+
+| 通道 | 握手上升沿 | 接收内容 |
+| --- | --- | --- |
+| AW | 105 ns | 字节偏移 `0x04` |
+| W | 105 ns | `WDATA = 0x00000001`，`WSTRB = 0001`，只写低位字节 |
+| B | 145 ns | 写响应 `BRESP = OKAY` |
+
+`AWVALID` 先拉高，`WVALID` 随后拉高。这个模块等两路都有效后，在 105 ns 同拍接收地址和数据。写响应随后保持有效，直到 145 ns 的 B 握手。
+
+### 读寄存器 `0x00`
+
+![工程 AXI4-Lite 寄存器读仿真，195 ns 接收地址，245 ns 返回固定值](waves/project-axi-lite-read.svg)
+
+| 通道 | 握手上升沿 | 接收内容 |
+| --- | --- | --- |
+| AR | 195 ns | 字节偏移 `0x00` |
+| R | 245 ns | 固定读值 `RDATA = 0x20261231`，`RRESP = OKAY` |
+
+195 ns 上升沿后，模块给出读数据和响应。`RREADY` 为低期间，`RVALID`、`RDATA` 和 `RRESP` 保持到 245 ns 的 R 握手。`0x20261231` 来自 `0x00` 的读地址译码。
+
+### 复现工程仿真
+
+下载或克隆本仓库，在装有 Zynq-7000 器件支持的 Vivado 环境中，从仓库根目录运行。
+
+~~~sh
+vivado -mode batch -nolog -nojournal -source examples/project-axi-lite/run_sim.tcl
+~~~
+
+仿真通过时会打印 `PASS: project register write` 开头的消息，并在 `build/project-axi-lite/` 保存工程和 `project-axi-lite.vcd`。上面两张图由这个接口记录重绘。[原始 VCD](waves/project-axi-lite.vcd)
+
+要在 Vivado 界面拖动光标，先关闭当前工程，再在 Tcl Console 运行下面两行。
+
+~~~tcl
+source {<仓库目录>/examples/project-axi-lite/create_project.tcl}
+launch_simulation
+~~~
+
+用 Python 3.10 或更新版本重绘仓库现有的 VCD，只需在仓库根目录运行以下命令。把第一个参数换成新仿真生成的 VCD，也可以对照自己的结果。
+
+~~~sh
+python -m scripts.render_project_axi_lite docs/waves/project-axi-lite.vcd build/project-axi-lite/waves
+~~~
+
 ## 两个常见误读
 
 - **连续读写多个偏移，不等于突发。** AXI4-Lite 没有 AXI4 的 ARLEN/AWLEN。连续读取两个 32 位寄存器仍是两个 AR 和两个单拍 R；写两个寄存器仍分别对应两组 AW/W 与两个 B。

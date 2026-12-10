@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1185 398" role="img" aria-label="AXI4-Lite register read">
+<rect width="1185" height="398" rx="12" fill="#101827"/>
+<g font-family="ui-monospace, Consolas, monospace">
+<text x="24.0" y="31.0" fill="#f8fafc" font-size="21" font-weight="700">AXI4-Lite register read</text>
+<text x="24.0" y="55.0" fill="#94a3b8" font-size="13" >Vivado XSim 2018.3 VCD. Time in ns. Dashed lines mark handshakes.</text>
+<line x1="232.9" y1="81" x2="232.9" y2="340" stroke="#26354d"/>
+<text x="232.9" y="75.0" fill="#94a3b8" font-size="11" text-anchor="middle">175</text>
+<line x1="348.8" y1="81" x2="348.8" y2="340" stroke="#26354d"/>
+<text x="348.8" y="75.0" fill="#94a3b8" font-size="11" text-anchor="middle">185</text>
+<line x1="464.7" y1="81" x2="464.7" y2="340" stroke="#26354d"/>
+<text x="464.7" y="75.0" fill="#94a3b8" font-size="11" text-anchor="middle">195</text>
+<line x1="580.6" y1="81" x2="580.6" y2="340" stroke="#26354d"/>
+<text x="580.6" y="75.0" fill="#94a3b8" font-size="11" text-anchor="middle">205</text>
+<line x1="696.5" y1="81" x2="696.5" y2="340" stroke="#26354d"/>
+<text x="696.5" y="75.0" fill="#94a3b8" font-size="11" text-anchor="middle">215</text>
+<line x1="812.4" y1="81" x2="812.4" y2="340" stroke="#26354d"/>
+<text x="812.4" y="75.0" fill="#94a3b8" font-size="11" text-anchor="middle">225</text>
+<line x1="928.2" y1="81" x2="928.2" y2="340" stroke="#26354d"/>
+<text x="928.2" y="75.0" fill="#94a3b8" font-size="11" text-anchor="middle">235</text>
+<line x1="1044.1" y1="81" x2="1044.1" y2="340" stroke="#26354d"/>
+<text x="1044.1" y="75.0" fill="#94a3b8" font-size="11" text-anchor="middle">245</text>
+<line x1="1160.0" y1="81" x2="1160.0" y2="340" stroke="#26354d"/>
+<text x="1160.0" y="75.0" fill="#94a3b8" font-size="11" text-anchor="middle">255</text>
+<line x1="464.71" y1="87" x2="464.71" y2="340" stroke="#86efac" opacity=".32" stroke-dasharray="4 4"/>
+<line x1="1044.12" y1="87" x2="1044.12" y2="340" stroke="#67e8f9" opacity=".32" stroke-dasharray="4 4"/>
+<text x="24.0" y="119.0" fill="#94a3b8" font-size="13" >ACLK</text>
+<line x1="175.0" y1="122" x2="232.9" y2="122" stroke="#94a3b8" stroke-width="1.35"/>
+<line x1="232.9" y1="122" x2="232.9" y2="107" stroke="#94a3b8" stroke-width="1.35"/>
+<line x1="232.9" y1="107" x2="290.9" y2="107" stroke="#94a3b8" stroke-width="1.35"/>
+<line x1="290.9" y1="107" x2="290.9" y2="122" stroke="#94a3b8" stroke-width="1.35"/>
+<line x1="290.9" y1="122" x2="348.8" y2="122" stroke="#94a3b8" stroke-width="1.35"/>
+<line x1="348.8" y1="122" x2="348.8" y2="107" stroke="#94a3b8" stroke-width="1.35"/>
+<line x1="348.8" y1="107" x2="406.8" y2="107" stroke="#94a3b8" stroke-width="1.35"/>
+<line x1="406.8" y1="107" x2="406.8" y2="122" stroke="#94a3b8" stroke-width="1.35"/>
+<line x1="406.8" y1="122" x2="464.7" y2="122" stroke="#94a3b8" stroke-width="1.35"/>
+<line x1="464.7" y1="122" x2="464.7" y2="107" stroke="#94a3b8" stroke-width="1.35"/>
+<line x1="464.7" y1="107" x2="522.6" y2="107" stroke="#94a3b8" stroke-width="1.35"/>
+<line x1="522.6" y1="107" x2="522.6" y2="122" stroke="#94a3b8" stroke-width="1.35"/>
+<line x1="522.6" y1="122" x2="580.6" y2="122" stroke="#94a3b8" stroke-width="1.35"/>
+<line x1="580.6" y1="122" x2="580.6" y2="107" stroke="#94a3b8" stroke-width="1.35"/>
+<line x1="580.6" y1="107" x2="638.5" y2="107" stroke="#94a3b8" stroke-width="1.35"/>
+<line x1="638.5" y1="107" x2="638.5" y2="122" stroke="#94a3b8" stroke-width="1.35"/>
+<line x1="638.5" y1="122" x2="696.5" y2="122" stroke="#94a3b8" stroke-width="1.35"/>
+<line x1="696.5" y1="122" x2="696.5" y2="107" stroke="#94a3b8" stroke-width="1.35"/>
+<line x1="696.5" y1="107" x2="754.4" y2="107" stroke="#94a3b8" stroke-width="1.35"/>
+<line x1="754.4" y1="107" x2="754.4" y2="122" stroke="#94a3b8" stroke-width="1.35"/>
+<line x1="754.4" y1="122" x2="812.4" y2="122" stroke="#94a3b8" stroke-width="1.35"/>
+<line x1="812.4" y1="122" x2="812.4" y2="107" stroke="#94a3b8" stroke-width="1.35"/>
+<line x1="812.4" y1="107" x2="870.3" y2="107" stroke="#94a3b8" stroke-width="1.35"/>
+<line x1="870.3" y1="107" x2="870.3" y2="122" stroke="#94a3b8" stroke-width="1.35"/>
+<line x1="870.3" y1="122" x2="928.2" y2="122" stroke="#94a3b8" stroke-width="1.35"/>
+<line x1="928.2" y1="122" x2="928.2" y2="107" stroke="#94a3b8" stroke-width="1.35"/>
+<line x1="928.2" y1="107" x2="986.2" y2="107" stroke="#94a3b8" stroke-width="1.35"/>
+<line x1="986.2" y1="107" x2="986.2" y2="122" stroke="#94a3b8" stroke-width="1.35"/>
+<line x1="986.2" y1="122" x2="1044.1" y2="122" stroke="#94a3b8" stroke-width="1.35"/>
+<line x1="1044.1" y1="122" x2="1044.1" y2="107" stroke="#94a3b8" stroke-width="1.35"/>
+<line x1="1044.1" y1="107" x2="1102.1" y2="107" stroke="#94a3b8" stroke-width="1.35"/>
+<line x1="1102.1" y1="107" x2="1102.1" y2="122" stroke="#94a3b8" stroke-width="1.35"/>
+<line x1="1102.1" y1="122" x2="1160.0" y2="122" stroke="#94a3b8" stroke-width="1.35"/>
+<text x="24.0" y="149.0" fill="#86efac" font-size="13" >ARADDR</text>
+<rect x="175.0" y="137" width="985.0" height="16" rx="2" stroke="#86efac" fill="#18243a"/>
+<text x="667.5" y="149.0" fill="#86efac" font-size="11" text-anchor="middle">00</text>
+<text x="24.0" y="179.0" fill="#86efac" font-size="13" >ARVALID</text>
+<line x1="175.0" y1="182" x2="290.9" y2="182" stroke="#86efac" stroke-width="1.35"/>
+<line x1="290.9" y1="182" x2="290.9" y2="167" stroke="#86efac" stroke-width="1.35"/>
+<line x1="290.9" y1="167" x2="522.6" y2="167" stroke="#86efac" stroke-width="1.35"/>
+<line x1="522.6" y1="167" x2="522.6" y2="182" stroke="#86efac" stroke-width="1.35"/>
+<line x1="522.6" y1="182" x2="1160.0" y2="182" stroke="#86efac" stroke-width="1.35"/>
+<text x="24.0" y="209.0" fill="#86efac" font-size="13" >ARREADY</text>
+<line x1="175.0" y1="212" x2="348.8" y2="212" stroke="#86efac" stroke-width="1.35"/>
+<line x1="348.8" y1="212" x2="348.8" y2="197" stroke="#86efac" stroke-width="1.35"/>
+<line x1="348.8" y1="197" x2="464.7" y2="197" stroke="#86efac" stroke-width="1.35"/>
+<line x1="464.7" y1="197" x2="464.7" y2="212" stroke="#86efac" stroke-width="1.35"/>
+<line x1="464.7" y1="212" x2="1160.0" y2="212" stroke="#86efac" stroke-width="1.35"/>
+<text x="24.0" y="239.0" fill="#67e8f9" font-size="13" >RDATA</text>
+<rect x="175.0" y="227" width="289.7" height="16" rx="2" stroke="#67e8f9" fill="#18243a"/>
+<text x="319.9" y="239.0" fill="#67e8f9" font-size="11" text-anchor="middle">00000000</text>
+<rect x="464.7" y="227" width="695.3" height="16" rx="2" stroke="#67e8f9" fill="#18243a"/>
+<text x="812.4" y="239.0" fill="#67e8f9" font-size="11" text-anchor="middle">20261231</text>
+<text x="24.0" y="269.0" fill="#67e8f9" font-size="13" >RRESP</text>
+<rect x="175.0" y="257" width="985.0" height="16" rx="2" stroke="#67e8f9" fill="#18243a"/>
+<text x="667.5" y="269.0" fill="#67e8f9" font-size="11" text-anchor="middle">OKAY</text>
+<text x="24.0" y="299.0" fill="#67e8f9" font-size="13" >RVALID</text>
+<line x1="175.0" y1="302" x2="464.7" y2="302" stroke="#67e8f9" stroke-width="1.35"/>
+<line x1="464.7" y1="302" x2="464.7" y2="287" stroke="#67e8f9" stroke-width="1.35"/>
+<line x1="464.7" y1="287" x2="1044.1" y2="287" stroke="#67e8f9" stroke-width="1.35"/>
+<line x1="1044.1" y1="287" x2="1044.1" y2="302" stroke="#67e8f9" stroke-width="1.35"/>
+<line x1="1044.1" y1="302" x2="1160.0" y2="302" stroke="#67e8f9" stroke-width="1.35"/>
+<text x="24.0" y="329.0" fill="#67e8f9" font-size="13" >RREADY</text>
+<line x1="175.0" y1="332" x2="986.2" y2="332" stroke="#67e8f9" stroke-width="1.35"/>
+<line x1="986.2" y1="332" x2="986.2" y2="317" stroke="#67e8f9" stroke-width="1.35"/>
+<line x1="986.2" y1="317" x2="1102.1" y2="317" stroke="#67e8f9" stroke-width="1.35"/>
+<line x1="1102.1" y1="317" x2="1102.1" y2="332" stroke="#67e8f9" stroke-width="1.35"/>
+<line x1="1102.1" y1="332" x2="1160.0" y2="332" stroke="#67e8f9" stroke-width="1.35"/>
+<text x="24.0" y="370.0" fill="#a5b4fc" font-size="13" >AR at 195 ns (0x00). R at 245 ns (0x20261231, OKAY).</text>
+</g>
+</svg>

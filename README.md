@@ -41,9 +41,10 @@ python -m unittest discover -s tests -v
 
 - [Stream 和 AXI4 读写握手](docs/01-handshake.md)。先看 Stream 的 XSim 放大波形，再看 AXI4 读写示意和 AMD ILA 抓波。
 - [Vivado XSim 的 AXI4-Lite 寄存器实验](docs/rtl-simulation.md)。查看写地址、写数据和写响应的时序，以及读回数据在背压下如何保持。
+- [工程模块的 AXI4-Lite 读写](docs/02-axi4-lite.md#工程实例中的寄存器读写)。用原 Verilog 和独立 testbench 复现写 `0x04`、读 `0x00` 的接口时序。
 - [Vivado HLS 的 AXI4-Stream 写内存实验](docs/hls-simulation.md)。从 C 仿真、综合和 C/RTL 联合仿真走到波形导出，沿同一时间轴对照流输入和内存写入。
 
-本仓库依据已有的 AXI-Lite 寄存器和双向搬运材料重写通用示例。原工程文件、设备地址和算法没有纳入。教学模型不代替协议规范或具体 IP 手册。
+仓库提供通用教学模型和 AXI4-Lite 寄存器仿真实验。工程实例附有原寄存器模块、独立 testbench 和创建 Vivado 工程的 Tcl 脚本。实际系统的接口约束以协议规范和所用 IP 的手册为准。
 
 ### 规范与厂商资料
 

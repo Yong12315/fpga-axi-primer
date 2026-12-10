@@ -1,4 +1,4 @@
-"""Render the captured HLS XSim VCD into two dependency-free SVG figures."""
+"""Render Stream and memory-mapped write waveforms from the captured HLS XSim VCD."""
 
 import re
 import sys
@@ -76,7 +76,8 @@ def intervals(events, lo, hi):
     yield start, hi, prev
 
 
-def svg(path, title, subtitle, rows, roll, highlights, caption, lo=110, hi=335):
+def svg(path, title, subtitle, rows, roll, highlights, caption, lo=110, hi=335,
+        tick_labels=None, value_labels=None):
     widths, events, _ = roll
     left, right, width = 175, 1160, 1185
     top, dy = 100, 30
@@ -96,12 +97,15 @@ def svg(path, title, subtitle, rows, roll, highlights, caption, lo=110, hi=335):
          label(title, 24, 31, 21, "#f8fafc", 'font-weight="700"'),
          label(subtitle, 24, 55, 13, "#94a3b8")]
 
-    for t in range((lo + 9) // 10 * 10, hi + 1, 10):
+    if tick_labels is None:
+        tick_labels = {t: str(t) if t % 20 == 0 else ""
+                       for t in range((lo + 9) // 10 * 10, hi + 1, 10)}
+    for t, tick_label in tick_labels.items():
         xs = x(t)
         p.append(f'<line x1="{xs:.1f}" y1="{top-19}" x2="{xs:.1f}" y2="{bottom}"'
                  ' stroke="#26354d"/>')
-        if t % 20 == 0:
-            p.append(label(str(t), xs, top-25, 11, "#94a3b8", 'text-anchor="middle"'))
+        if tick_label:
+            p.append(label(tick_label, xs, top-25, 11, "#94a3b8", 'text-anchor="middle"'))
 
     for name, records, color in highlights:
         for t, _ in records:
@@ -111,6 +115,7 @@ def svg(path, title, subtitle, rows, roll, highlights, caption, lo=110, hi=335):
             p.append(f'<line x1="{xs:.2f}" y1="{top-13}" x2="{xs:.2f}" y2="{bottom}"'
                      f' stroke="{color}" opacity=".32" stroke-dasharray="4 4"/>')
 
+    value_labels = value_labels or {}
     for idx, (name, short, color) in enumerate(rows):
         y = top + idx * dy + 15
         p.append(label(short, 24, y+4, 13, color))
@@ -127,7 +132,7 @@ def svg(path, title, subtitle, rows, roll, highlights, caption, lo=110, hi=335):
                          f' stroke="{color}" stroke-width="1.35"/>')
                 prev = yy
             else:
-                txt = hex_label(v, widths[name])
+                txt = value_labels.get(name, {}).get(v, hex_label(v, widths[name]))
                 p.append(f'<rect x="{xa:.1f}" y="{y-8}" width="{max(0,xb-xa):.1f}"'
                          f' height="16" rx="2" stroke="{color}" fill="#18243a"/>')
                 if xb-xa > len(txt) * 6.9 + 5:
@@ -135,13 +140,14 @@ def svg(path, title, subtitle, rows, roll, highlights, caption, lo=110, hi=335):
 
     p.append(label(caption, 24, bottom+30, 13, "#a5b4fc"))
     p.extend(["</g>", "</svg>"])
-    path.write_text("\n".join(p) + "\n", encoding="utf-8")
+    with path.open("w", encoding="utf-8", newline="\n") as output:
+        output.write("\n".join(p) + "\n")
 
 
 def main(source, destination):
     destination.mkdir(parents=True, exist_ok=True)
     roll = load_trace(source)
-    _, signal_events, all_h = roll
+    widths, signal_events, all_h = roll
     first_done = next(t for t, value in signal_events["ap_done"] if value == "1")
     h = {name: [(t, payload) for t, payload in events if t <= first_done]
          for name, events in all_h.items()}
@@ -159,10 +165,18 @@ def main(source, destination):
         raise SystemExit("Missing final WLAST")
 
     white, cyan, green, amber, purple = "#94a3b8", "#67e8f9", "#86efac", "#fcd34d", "#c4b5fd"
+    # Illustrate the optional packet boundary on the captured fifth data beat.
+    last_start, last_end = (time for time, _ in h["Stream"][-2:])
+    stream_roll = (
+        {**widths, "tlast_example": 1},
+        {**signal_events, "tlast_example": [(0, "0"), (last_start, "1"), (last_end, "0")]},
+        all_h,
+    )
     common = [("ap_clk", "ap_clk", white)]
     stream = [
         ("src_V_TVALID", "TVALID", cyan), ("src_V_TREADY", "TREADY", cyan),
-        ("src_V_TDATA", "TDATA (hex)", cyan), ("ap_done", "ap_done", white),
+        ("src_V_TDATA", "TDATA (hex)", cyan),
+        ("tlast_example", "TLAST (example)", amber),
     ]
     write = [
         ("m_axi_gmem_AWVALID", "AWVALID", green), ("m_axi_gmem_AWREADY", "AWREADY", green),
@@ -172,10 +186,31 @@ def main(source, destination):
         ("m_axi_gmem_WLAST", "WLAST", amber), ("m_axi_gmem_BVALID", "BVALID", purple),
         ("m_axi_gmem_BREADY", "BREADY", purple), ("m_axi_gmem_BRESP", "BRESP (hex)", purple),
     ]
+    stream_rows = common + stream
+    stream_markers = [("Stream", h["Stream"], cyan)]
+    stream_caption = "TLAST (example) is an illustrative overlay marking the fifth accepted beat."
     svg(destination / "hls-axis-input.svg", "Vivado HLS 2018.3 | AXI4-Stream input",
-        "XSim C/RTL co-simulation capture; time in ns; dashed lines mark accepted input beats.",
-        common + stream, roll, [("Stream", h["Stream"], cyan)],
-        "Five accepted 32-bit words; this data-only AXIS interface has no TLAST port.")
+        "XSim C/RTL co-simulation. Time in ns. Dashed lines mark accepted input beats.",
+        stream_rows, stream_roll, stream_markers, stream_caption)
+
+    first_beat = h["Stream"][0][0]
+    valid_start, ready_start = (
+        max(t for t, value in signal_events[name] if t < first_beat and value == "1")
+        for name in ("src_V_TVALID", "src_V_TREADY")
+    )
+    lo, hi = max(0, valid_start - 10), last_end + 5
+    ticks = {lo, valid_start, ready_start, hi, *(t for t, _ in h["Stream"])}
+    tick_labels = {t: f"{t:g}" for t in sorted(ticks) if lo <= t <= hi}
+    # Mask TDATA before the first word and after the final handshake.
+    zoom_events = {**stream_roll[1], "src_V_TDATA": [
+        (t, value) for t, value in signal_events["src_V_TDATA"]
+        if valid_start <= t < last_end
+    ] + [(last_end, "x")]}
+    svg(destination / "hls-axis-input-zoom.svg", "Vivado HLS 2018.3 | AXI4-Stream first transfer",
+        "XSim C/RTL co-simulation. Time in ns. Dashed lines mark the five accepted beats.",
+        stream_rows, (stream_roll[0], zoom_events, all_h), stream_markers, stream_caption,
+        lo=lo, hi=hi, tick_labels=tick_labels)
+
     svg(destination / "hls-axi-write.svg", "Vivado HLS 2018.3 | AXI4 memory-mapped write",
         "The same XSim capture and time axis. Green: AW handshake; amber: W; purple: B.",
         common + write, roll, [(name, h[name], color) for name, color in

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 504" role="img" aria-label="AMD-generated AXI4-Lite: register readback">
+<rect x="0.0" y="0.0" width="1100.0" height="504.0" fill="#f2f6fa" rx="15"/>
+<rect x="14.0" y="14.0" width="1072.0" height="476.0" fill="#ffffff" rx="12"/>
+<text x="29.0" y="39.0" fill="#4d6074" font-family="system-ui, sans-serif" font-size="11" font-weight="700" text-anchor="start">FPGA / AXI4-LITE</text>
+<text x="29.0" y="66.0" fill="#17283c" font-family="system-ui, sans-serif" font-size="24" font-weight="700" text-anchor="start">AMD-generated AXI4-Lite: register readback</text>
+<text x="29.0" y="88.0" fill="#4d6074" font-family="system-ui, sans-serif" font-size="13" font-weight="400" text-anchor="start">Vivado-generated DUT, repository testbench, measured XSim waveform</text>
+<text x="1070.0" y="39.0" fill="#4d6074" font-family="ui-monospace, monospace" font-size="11" font-weight="700" text-anchor="end">VIVADO XSIM 2018.3</text>
+<rect x="22.0" y="132.0" width="1048.0" height="35.0" fill="#f8fafc" rx="0"/>
+<rect x="22.0" y="202.0" width="1048.0" height="35.0" fill="#f8fafc" rx="0"/>
+<rect x="22.0" y="272.0" width="1048.0" height="35.0" fill="#f8fafc" rx="0"/>
+<rect x="22.0" y="342.0" width="1048.0" height="35.0" fill="#f8fafc" rx="0"/>
+<line x1="132.0" x2="132.0" y1="132" y2="412" stroke="#e0e7ef"/>
+<text x="132.0" y="430.0" fill="#4d6074" font-family="ui-monospace, monospace" font-size="11" font-weight="400" text-anchor="middle">420</text>
+<line x1="236.2" x2="236.2" y1="132" y2="412" stroke="#e0e7ef"/>
+<text x="236.2" y="430.0" fill="#4d6074" font-family="ui-monospace, monospace" font-size="11" font-weight="400" text-anchor="middle">430</text>
+<line x1="340.4" x2="340.4" y1="132" y2="412" stroke="#e0e7ef"/>
+<text x="340.4" y="430.0" fill="#4d6074" font-family="ui-monospace, monospace" font-size="11" font-weight="400" text-anchor="middle">440</text>
+<line x1="444.7" x2="444.7" y1="132" y2="412" stroke="#e0e7ef"/>
+<text x="444.7" y="430.0" fill="#4d6074" font-family="ui-monospace, monospace" font-size="11" font-weight="400" text-anchor="middle">450</text>
+<line x1="548.9" x2="548.9" y1="132" y2="412" stroke="#e0e7ef"/>
+<text x="548.9" y="430.0" fill="#4d6074" font-family="ui-monospace, monospace" font-size="11" font-weight="400" text-anchor="middle">460</text>
+<line x1="653.1" x2="653.1" y1="132" y2="412" stroke="#e0e7ef"/>
+<text x="653.1" y="430.0" fill="#4d6074" font-family="ui-monospace, monospace" font-size="11" font-weight="400" text-anchor="middle">470</text>
+<line x1="757.3" x2="757.3" y1="132" y2="412" stroke="#e0e7ef"/>
+<text x="757.3" y="430.0" fill="#4d6074" font-family="ui-monospace, monospace" font-size="11" font-weight="400" text-anchor="middle">480</text>
+<line x1="861.6" x2="861.6" y1="132" y2="412" stroke="#e0e7ef"/>
+<text x="861.6" y="430.0" fill="#4d6074" font-family="ui-monospace, monospace" font-size="11" font-weight="400" text-anchor="middle">490</text>
+<line x1="965.8" x2="965.8" y1="132" y2="412" stroke="#e0e7ef"/>
+<text x="965.8" y="430.0" fill="#4d6074" font-family="ui-monospace, monospace" font-size="11" font-weight="400" text-anchor="middle">500</text>
+<line x1="1070.0" x2="1070.0" y1="132" y2="412" stroke="#e0e7ef"/>
+<text x="1070.0" y="430.0" fill="#4d6074" font-family="ui-monospace, monospace" font-size="11" font-weight="400" text-anchor="middle">510</text>
+<text x="1070.0" y="450.0" fill="#4d6074" font-family="system-ui, sans-serif" font-size="11" font-weight="400" text-anchor="end">Time / ns</text>
+<rect x="392.6" y="132.0" width="469.0" height="280.0" fill="#e4f4ef" rx="2"/>
+<text x="627.1" y="451.0" fill="#087c73" font-family="system-ui, sans-serif" font-size="11" font-weight="600" text-anchor="middle">RVALID, RDATA and RRESP held while RREADY = 0</text>
+<line x1="392.6" x2="392.6" y1="121" y2="412" stroke="#9a520f" stroke-dasharray="4 4"/>
+<rect x="372.6" y="105.0" width="40.0" height="17.0" fill="#9a520f" rx="5"/>
+<text x="392.6" y="117.0" fill="#fff" font-family="ui-monospace, monospace" font-size="10" font-weight="700" text-anchor="middle">AR</text>
+<line x1="913.7" x2="913.7" y1="121" y2="412" stroke="#087c73" stroke-dasharray="4 4"/>
+<rect x="893.7" y="105.0" width="40.0" height="17.0" fill="#087c73" rx="5"/>
+<text x="913.7" y="117.0" fill="#fff" font-family="ui-monospace, monospace" font-size="10" font-weight="700" text-anchor="middle">R</text>
+<text x="30.0" y="153.5" fill="#536779" font-family="ui-monospace, monospace" font-size="12" font-weight="700" text-anchor="start">ACLK</text>
+<path d="M132.0 157.5 V157.5 H184.1 V141.5 H236.2 V157.5 H288.3 V141.5 H340.4 V157.5 H392.6 V141.5 H444.7 V157.5 H496.8 V141.5 H548.9 V157.5 H601.0 V141.5 H653.1 V157.5 H705.2 V141.5 H757.3 V157.5 H809.4 V141.5 H861.6 V157.5 H913.7 V141.5 H965.8 V157.5 H1017.9 V141.5 H1070.0" fill="none" stroke="#536779" stroke-width="2" stroke-linejoin="round"/>
+<text x="30.0" y="188.5" fill="#9a520f" font-family="ui-monospace, monospace" font-size="12" font-weight="700" text-anchor="start">ARVALID</text>
+<path d="M132.0 192.5 V192.5 H236.2 V176.5 H444.7 V192.5 H1070.0" fill="none" stroke="#9a520f" stroke-width="2" stroke-linejoin="round"/>
+<text x="30.0" y="223.5" fill="#9a520f" font-family="ui-monospace, monospace" font-size="12" font-weight="700" text-anchor="start">ARREADY</text>
+<path d="M132.0 227.5 V227.5 H288.3 V211.5 H392.6 V227.5 H1070.0" fill="none" stroke="#9a520f" stroke-width="2" stroke-linejoin="round"/>
+<text x="30.0" y="258.5" fill="#9a520f" font-family="ui-monospace, monospace" font-size="12" font-weight="700" text-anchor="start">ARADDR</text>
+<polygon points="132.0,254.5 137.0,245.5 1065.0,245.5 1070.0,254.5 1065.0,263.5 137.0,263.5" fill="#ffffff" stroke="#9a520f" stroke-width="1.3"/>
+<text x="601.0" y="258.5" fill="#9a520f" font-family="ui-monospace, monospace" font-size="11" font-weight="600" text-anchor="middle">0x0</text>
+<text x="30.0" y="293.5" fill="#087c73" font-family="ui-monospace, monospace" font-size="12" font-weight="700" text-anchor="start">RVALID</text>
+<path d="M132.0 297.5 V297.5 H392.6 V281.5 H913.7 V297.5 H1070.0" fill="none" stroke="#087c73" stroke-width="2" stroke-linejoin="round"/>
+<text x="30.0" y="328.5" fill="#087c73" font-family="ui-monospace, monospace" font-size="12" font-weight="700" text-anchor="start">RREADY</text>
+<path d="M132.0 332.5 V332.5 H861.6 V316.5 H965.8 V332.5 H1070.0" fill="none" stroke="#087c73" stroke-width="2" stroke-linejoin="round"/>
+<text x="30.0" y="363.5" fill="#087c73" font-family="ui-monospace, monospace" font-size="12" font-weight="700" text-anchor="start">RDATA</text>
+<polygon points="132.0,359.5 137.0,350.5 387.6,350.5 392.6,359.5 387.6,368.5 137.0,368.5" fill="#ffffff" stroke="#087c73" stroke-width="1.3"/>
+<text x="262.3" y="363.5" fill="#087c73" font-family="ui-monospace, monospace" font-size="11" font-weight="600" text-anchor="middle">0x11223344</text>
+<polygon points="392.6,359.5 397.6,350.5 1065.0,350.5 1070.0,359.5 1065.0,368.5 397.6,368.5" fill="#ffffff" stroke="#087c73" stroke-width="1.3"/>
+<text x="731.3" y="363.5" fill="#087c73" font-family="ui-monospace, monospace" font-size="11" font-weight="600" text-anchor="middle">0x11AA3355</text>
+<text x="30.0" y="398.5" fill="#087c73" font-family="ui-monospace, monospace" font-size="12" font-weight="700" text-anchor="start">RRESP</text>
+<polygon points="132.0,394.5 137.0,385.5 1065.0,385.5 1070.0,394.5 1065.0,403.5 137.0,403.5" fill="#ffffff" stroke="#087c73" stroke-width="1.3"/>
+<text x="601.0" y="398.5" fill="#087c73" font-family="ui-monospace, monospace" font-size="11" font-weight="600" text-anchor="middle">OKAY</text>
+<text x="30.0" y="480.0" fill="#17283c" font-family="system-ui, sans-serif" font-size="12" font-weight="600" text-anchor="start">The read returns 0x11AA3355 and OKAY when RVALID and RREADY handshake.</text>
+</svg>

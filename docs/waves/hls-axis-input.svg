@@ -2,7 +2,7 @@
 <rect width="1185" height="308" rx="12" fill="#101827"/>
 <g font-family="ui-monospace, Consolas, monospace">
 <text x="24.0" y="31.0" fill="#f8fafc" font-size="21" font-weight="700">Vivado HLS 2018.3 | AXI4-Stream input</text>
-<text x="24.0" y="55.0" fill="#94a3b8" font-size="13" >XSim C/RTL co-simulation capture; time in ns; dashed lines mark accepted input beats.</text>
+<text x="24.0" y="55.0" fill="#94a3b8" font-size="13" >XSim C/RTL co-simulation. Time in ns. Dashed lines mark accepted input beats.</text>
 <line x1="175.0" y1="81" x2="175.0" y2="250" stroke="#26354d"/>
 <line x1="218.8" y1="81" x2="218.8" y2="250" stroke="#26354d"/>
 <text x="218.8" y="75.0" fill="#94a3b8" font-size="11" text-anchor="middle">120</text>
@@ -157,10 +157,12 @@
 <rect x="503.3" y="197" width="43.8" height="16" rx="2" stroke="#67e8f9" fill="#18243a"/>
 <rect x="547.1" y="197" width="612.9" height="16" rx="2" stroke="#67e8f9" fill="#18243a"/>
 <text x="853.6" y="209.0" fill="#67e8f9" font-size="11" text-anchor="middle">10203040</text>
-<text x="24.0" y="239.0" fill="#94a3b8" font-size="13" >ap_done</text>
-<line x1="175.0" y1="242" x2="1116.2" y2="242" stroke="#94a3b8" stroke-width="1.35"/>
-<line x1="1116.2" y1="242" x2="1116.2" y2="227" stroke="#94a3b8" stroke-width="1.35"/>
-<line x1="1116.2" y1="227" x2="1160.0" y2="227" stroke="#94a3b8" stroke-width="1.35"/>
-<text x="24.0" y="280.0" fill="#a5b4fc" font-size="13" >Five accepted 32-bit words; this data-only AXIS interface has no TLAST port.</text>
+<text x="24.0" y="239.0" fill="#fcd34d" font-size="13" >TLAST (example)</text>
+<line x1="175.0" y1="242" x2="503.3" y2="242" stroke="#fcd34d" stroke-width="1.35"/>
+<line x1="503.3" y1="242" x2="503.3" y2="227" stroke="#fcd34d" stroke-width="1.35"/>
+<line x1="503.3" y1="227" x2="547.1" y2="227" stroke="#fcd34d" stroke-width="1.35"/>
+<line x1="547.1" y1="227" x2="547.1" y2="242" stroke="#fcd34d" stroke-width="1.35"/>
+<line x1="547.1" y1="242" x2="1160.0" y2="242" stroke="#fcd34d" stroke-width="1.35"/>
+<text x="24.0" y="280.0" fill="#a5b4fc" font-size="13" >TLAST (example) is an illustrative overlay marking the fifth accepted beat.</text>
 </g>
 </svg>

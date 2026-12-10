@@ -10,7 +10,7 @@
 source {<仓库目录>/scripts/create_vivado_project.tcl}
 ~~~
 
-路径用斜杠 `/`。脚本会生成并打开 `build/amd-axi-lite-lab/project/amd_axi_lite.xpr`；下次执行会重开这个工程。默认器件为 XC7Z020，工程和生成文件都在仓库的 `build/` 目录。
+路径用斜杠 `/`。脚本会生成并打开 `build/amd-axi-lite-lab/project/amd_axi_lite.xpr`。再次执行时，脚本先检查生成的 HDL、已加入工程的 testbench 和仿真顶层，再重开完整工程。如果生成中断，请先移走 `build/amd-axi-lite-lab/`，然后重新运行脚本。默认器件为 XC7Z020。
 
 想手动走同一类官方流程，可以在 Vivado 的 **Tools** 菜单启动 IP 打包向导，选择新建 AXI4 外设，添加一个 AXI4-Lite 从接口，数据宽度 32 位，四个寄存器。详见 [AMD UG1118：新建 AXI4 外设](https://docs.amd.com/r/2025.2-English/ug1118-vivado-creating-packaging-custom-ip/Creating-a-New-AXI4-Peripheral)。脚本调用 Vivado 的外设生成命令；生成的 HDL 不随仓库分发。
 
@@ -26,4 +26,31 @@ source {<仓库目录>/scripts/create_vivado_project.tcl}
 PASS: generated AMD AXI4-Lite template, full and partial write, B/R backpressure
 ~~~
 
-[对照本次仿真的波形和读回值](rtl-simulation.md)。测试覆盖一次只发一笔的基础读写、字节使能及 B/R 等待；不是整套 AXI4-Lite 一致性验证，也不是上板结果。
+[对照本次仿真的波形和读回值](rtl-simulation.md)。默认测试覆盖单笔寄存器读写、字节使能及 B/R 等待。等待握手超过 testbench 的 2000 ns 时限时，仿真会报超时。
+
+## 3. 连续读背压实验
+
+这个实验在首笔读响应有效后保持 `RREADY = 0`，再送出第二笔读地址 `0x04`。在第二笔地址发出四个时钟周期后拉高 `RREADY`，计数实际完成的 AR 和 R 握手。支持单笔在途读的外设可以先让第二笔地址等待，等首笔响应被收下再接受它。
+
+关闭当前仿真，在工程的 Tcl Console 执行以下命令启用实验。
+
+~~~tcl
+set sim [get_filesets sim_1]
+set saved_options [get_property xsim.simulate.xsim.more_options $sim]
+set probe_options [concat $saved_options {-testplusarg AXI_LITE_READ_OVERLAP}]
+set_property -dict [list xsim.simulate.xsim.more_options $probe_options] $sim
+launch_simulation
+~~~
+
+Vivado 2018.3 生成的这份模板在首笔 R 等待时已经接收了第二笔 AR。释放 `RREADY` 后的 32 拍内只观察到一笔 R，控制台会输出以下结果。
+
+~~~text
+LIMITATION: second AR accepted while first R was blocked, AR=2 R=1 after 32 cycles
+~~~
+
+能够正确完成两笔读的实现会报告 `AR=2 R=2`。这个实验用来检查每笔已经接受的地址是否都有响应，默认的单笔读写实验仍可独立运行。结束后关闭仿真并恢复原选项。
+
+~~~tcl
+close_sim
+set_property -dict [list xsim.simulate.xsim.more_options $saved_options] $sim
+~~~

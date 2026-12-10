@@ -10,23 +10,34 @@
 
 ## AXI4-Stream
 
-到了滤波模块这边，四个数不用再带着 DDR 地址。数据从 `TDATA` 进来，每次 `TVALID/TREADY` 握手就接一个。接口带 `TLAST` 时，用它标记包尾；带 `TKEEP` 时，用它标记哪些字节有效。
+到了滤波模块这边，四个数不用再带着 DDR 地址。数据从 `TDATA` 进来，每次 `TVALID/TREADY` 握手就接一拍。接口带 `TLAST` 时，可以用它标记包尾。`TKEEP` 用来指明这拍中哪些字节随流传输。
 
 如果一个包太长，得拆成两次内存突发，两次突发各有自己的末拍，流上的包却只有一个包尾。**RLAST/WLAST 管的是内存突发，TLAST 管的是流里的包。**
 
+处理模块和 DMA 之间可以插入 AXI4-Stream FIFO 来吸收短时停顿。FIFO 负责缓存数据和已启用的边带信号，AXI4-Stream 负责定义 FIFO 两端如何握手。下游暂停接收时，FIFO 先缓存数据，空间不足时再通过输入端的 `TREADY` 向上游施加背压。需要跨时钟域时，可选用支持异步时钟的 FIFO。
+
 ## 两个搬运方向
 
-- **MM2S：内存 → 流。** 配起始地址与长度，桥向 AXI4 发起读，再把返回数据按顺序送到流端。在这里选择「一次命令、一个包」时，最后一个有效流拍带 TLAST；遇下游拒收就缓冲或向前施加背压，不能丢数据。
-- **S2MM：流 → 内存。** 配目的地址和缓冲容量；输入与 TREADY 成交后，桥逐步写入对应地址并检查写响应，随后按具体 IP 的规则报告完成。最后一拍若不满字节，遵守对应 IP 对 TKEEP、地址对齐的约束。
+- **MM2S（内存 → 流）。** 配起始地址和长度，DMA 发起 AXI4 读，再把数据按顺序送到流端。按一条命令发送一个包时，DMA 在最后一拍带上 `TLAST`。仓库用 Python 模型演示这一路。[MM2S 教学模型](../examples/axi_dataflow.py)
+- **S2MM（流 → 内存）。** 配目的地址和长度或缓冲容量。DMA 接收流数据，分批发起 AXI4 写并处理写响应，最后按具体 IP 的规则报告完成。末拍可能只携带部分字节，接线时要核对 IP 对 `TKEEP` 和地址对齐的要求。仓库用 HLS 演示定长流输入写内存。[HLS 源码](../hls/axis_off_probe.cpp) · [联合仿真](hls-simulation.md)
+
+| 实现 | 长度的含义 | 如何确定数据结束 |
+| --- | --- | --- |
+| 仓库的定长 HLS 写入 | `n` 是 32 位字的个数 | 收到 `n` 个字后结束流读取，任务完成看 `ap_done` |
+| AMD AXI DMA Simple MM2S | `MM2S_LENGTH` 是发送的字节数 | DMA 在送出的包尾标记 `TLAST` |
+| AMD AXI DMA Simple S2MM（非 Micro） | `S2MM_LENGTH` 是接收缓冲区的字节容量，须覆盖预期的最大包。完成后可读回实际写入字节数 | 输入 `TLAST` 标记包尾，DMA 的完成和错误状态另看 `S2MM_DMASR` |
+
+包尾握手表示最后一拍流数据已被接收。判断数据是否已写入并可供软件使用，还要按具体 DMA 的定义检查完成和错误状态。[AMD PG021 · Direct Register Mode](https://docs.amd.com/r/en-US/pg021_axi_dma/Direct-Register-Mode-Simple-DMA) · [S2MM_LENGTH 寄存器](https://docs.amd.com/r/en-US/pg021_axi_dma/S2MM_LENGTH-S2MM-DMA-Buffer-Length-Register-Offset-58h)
+
 ## 看懂 HLS 里容易认错的 `axis off`
 
-配套 HLS 示例里，`m_axi` 是连内存的那边，`axis` 是传流的那边。读内存的例子从 `m_axi` 取数，经 `axis` 送出，并给最后一个元素加包尾。写回的例子则反过来：从 `axis` 收 32 位数据，经 `m_axi` 写入内存。它按 `DataLength` 数够元素就停，不读 `TLAST`，别把它当成能自动识别任意包长的接收器。
+在仓库的 HLS 示例中，`axis` 端接收 32 位数据，`m_axi` 端写入内存。输入接口只包含 `TDATA`、`TVALID` 和 `TREADY`，长度由参数 `n` 指定。
 
-这里最容易看错的是 `off`。在这个旧版写法里，**`axis` 选的是接口协议，`off` 关的是接口信号的寄存选项**。别猜，直接看 Vivado HLS 2018.3 的综合端口：`TDATA`、`TVALID`、`TREADY` 都在。[动手验证 `axis off`](04-labs.md#c-验证旧版-hls-的-axis-off)。C++ 里的 `hls::stream` 只是类型名，要确认最终接口和可选边带，还是看综合结果。
+在 Vivado HLS 2018.3 的写法中，`axis` 选择接口协议，`off` 关闭接口信号的寄存选项。确认接口类型和可选边带时，直接查看综合后的 RTL 端口。[动手验证 `axis off`](04-labs.md#验证旧版-hls-的-axis-off)
 
 ## 上板前先写下这四项
 
-1. **单位：**软件、寄存器、HLS 循环各用字节还是元素？四个 32 位字是 16 字节；材料里按元素循环，AMD AXI DMA Simple 模式的长度寄存器用字节，不能互抄。
+1. **长度单位。** 写明软件、寄存器和 HLS 循环用字节还是数据元素。四个 32 位字等于 16 字节。
 2. **包边界：**有无 TLAST？长度与包尾谁决定结束？末拍 TKEEP 如何处理？用实际 IP 文档确认。
 3. **完成：**开始、空闲和完成不是同一件事；明确哪一个状态或中断代表数据已可用，同时检查错误响应。
 4. **缓存：**CPU 与不具备硬件一致性的 DMA 共用缓冲时，按平台 DMA API 管理缓冲所有权和缓存；常见做法是提交前将发送数据清到可见位置，DMA 完成后先同步接收缓冲再由 CPU 读。地址/长度对齐、缓存行和实际传输字节分别核对。

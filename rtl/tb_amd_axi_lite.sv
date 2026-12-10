@@ -79,6 +79,59 @@ module tb_amd_axi_lite;
         end
     endtask
 
+    task automatic probe_read_overlap;
+        integer accepted, returned;
+        bit accepted_while_blocked;
+        reg [31:0] expected;
+        begin
+            accepted = 0;
+            returned = 0;
+            @(negedge clk);
+            araddr = 4'h0; arvalid = 1;
+            do @(posedge clk); while (!arready);
+            accepted = 1;
+            @(negedge clk); arvalid = 0;
+            do @(posedge clk); while (!rvalid);
+
+            // Offer a second address while the first response is blocked.
+            @(negedge clk);
+            araddr = 4'h4; arvalid = 1;
+            repeat (4) begin
+                @(posedge clk);
+                if (rvalid !== 1'b1 || rresp !== 2'b00 || rdata !== 32'h11AA_3355)
+                    $fatal(1, "Read overlap probe: first response changed under backpressure");
+                if (arvalid && arready) accepted = accepted + 1;
+                @(negedge clk);
+                if (accepted == 2) arvalid = 0;
+            end
+            accepted_while_blocked = accepted == 2;
+            rready = 1;
+
+            // A serial slave may accept the pending address only after R drains.
+            repeat (32) begin
+                @(posedge clk);
+                if (arvalid && arready) accepted = accepted + 1;
+                if (rvalid && rready) begin
+                    expected = returned == 0 ? 32'h11AA_3355 : 32'h0000_0000;
+                    if (returned >= accepted || rresp !== 2'b00 || rdata !== expected)
+                        $fatal(1, "Read overlap probe: unexpected response at index %0d", returned);
+                    returned = returned + 1;
+                end
+                @(negedge clk);
+                if (accepted == 2) arvalid = 0;
+            end
+            rready = 0;
+
+            if (accepted == 2 && returned == 2)
+                $display("PASS: read overlap probe, AR=2 R=2, second AR accepted while blocked=%0d",
+                         accepted_while_blocked);
+            else if (accepted_while_blocked && returned == 1)
+                $display("LIMITATION: second AR accepted while first R was blocked, AR=2 R=1 after 32 cycles");
+            else
+                $fatal(1, "Read overlap probe did not drain: AR=%0d R=%0d", accepted, returned);
+        end
+    endtask
+
     initial begin
         repeat (4) @(negedge clk);
         resetn = 1;
@@ -89,7 +142,10 @@ module tb_amd_axi_lite;
         read_expect(4'h0, 32'h11AA_3355);
         read_expect(4'h4, 32'h0000_0000);
         if (aw_seen != 2 || w_seen != 2) $fatal(1, "Unexpected write handshake count");
-        $display("PASS: generated AMD AXI4-Lite template, full and partial write, B/R backpressure");
+        if ($test$plusargs("AXI_LITE_READ_OVERLAP"))
+            probe_read_overlap();
+        else
+            $display("PASS: generated AMD AXI4-Lite template, full and partial write, B/R backpressure");
         $finish;
     end
 

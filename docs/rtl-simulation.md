@@ -15,6 +15,17 @@ CPU 已经把写地址放上去了，外设是不是马上就收下了？不妨�
 
 ## 只想改两个字节，怎么写？
 
-寄存器里已经是 `0x11223344`。第二次写入 `0x00AA0055`，只打开 `WSTRB = 0101`，意思是改字节 0、2，留下字节 1、3。testbench 最后读回 **`0x11AA3355`**，也检查了 `RREADY` 没起来时，读数据和响应不会提前消失。
+寄存器里已经是 `0x11223344`。第二次写入 `0x00AA0055`，只打开 `WSTRB = 0101`，意思是改字节 0、2，留下字节 1、3。testbench 随后读回 **`0x11AA3355`**。
+
+## AXI4-Lite 读回与背压
+
+![AXI4-Lite 读回仿真波形，445 ns 交接地址，495 ns 交接读数据和响应](waves/amd-axi-lite-read.svg)
+
+| 时间 | 波形里发生了什么 |
+| --- | --- |
+| 445 ns | AR 在上升沿完成握手，外设接收寄存器地址 `0x00`，随后给出 `RVALID`、`RDATA` 和 `RRESP`。 |
+| 445 ns 之后到 490 ns 之前 | `RREADY = 0`，外设保持 `RVALID = 1`、`RDATA = 0x11AA3355` 和 `RRESP = OKAY`。 |
+| 490 ns | testbench 拉高 `RREADY`，此时时钟为下降沿。 |
+| 495 ns | `RVALID` 和 `RREADY` 在上升沿同时为高，testbench 收到数据和响应。 |
 
 [打开可复现的 Vivado 工程](vivado-project.md) · [原始 XSim VCD](waves/amd-axi-lite.vcd)。每个时间点都来自本次实验，不是协议固定延迟。

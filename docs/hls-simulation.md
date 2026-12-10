@@ -18,13 +18,13 @@
 
 ![Vivado XSim 2018.3 原生波形窗口：AXI4-Stream 输入与 AXI4 写内存](waves/hls-xsim-waveform.png)
 
-截图来自本机 Vivado HLS C/RTL 联合仿真的 XSim 波形窗口。波形从流端的 TVALID/TREADY 开始，依次可以看到写地址、写数据、末拍 WLAST、BVALID 写响应与 ap_done。部分总线数据在窄拍内自动缩写，完整数值以本页下方的同次实测 SVG 和 VCD 为准。
+截图来自 Vivado HLS C/RTL 联合仿真的 XSim 波形窗口。沿着时间轴可以看到流端握手、写地址、写数据、`WLAST`、写响应和 `ap_done`。五个输入字可在[首笔传输放大图](waves/hls-axis-input-zoom.svg)中逐拍查看。
 
 ## 实测波形：同一时间轴上的两端
 
-![AXI4-Stream 输入：155 到 195 ns 的五个接收边沿](waves/hls-axis-input.svg)
+![AXI4-Stream 输入的五个接收边沿，附 TLAST 示意](waves/hls-axis-input.svg)
 
-流端在 **155、165、175、185、195 ns** 的上升沿接受五个字。只看 `TVALID` 不够：140 ns 开始已呈现首字，待 `TREADY` 同高的上升沿才算接收。
+首字在 140 ns 已经有效，`TREADY` 在 145 ns 的上升沿之后拉高，所以下一个上升沿 **155 ns** 才完成首拍握手。流端随后在 165、175、185 和 195 ns 分别接收其余四拍。图中附加的 `TLAST (example)` 是与第五拍对齐的包尾示意。
 
 ![AXI4 写路径：AW、W、B 各自握手](waves/hls-axi-write.svg)
 
@@ -40,7 +40,7 @@
 
 ## 复现
 
-在 Vivado HLS 2018.3 / Vivado 的命令环境下，从仓库根目录运行。需要 Python 3（制图不依赖第三方包）。
+只想重绘已有记录时，可[用仓库的 VCD 直接生成 SVG](04-labs.md#b-从仓库-vcd-重绘波形)。要重新运行 C/RTL 联合仿真并捕获新波形，在 Vivado HLS 2018.3 和 Vivado 的命令环境下从仓库根目录运行以下命令。最后一步使用 Python 3.10 或更新版本。
 
 ~~~sh
 cd hls
@@ -48,7 +48,7 @@ vivado_hls -f probe_sim.tcl
 cd probe/solution1/sim/verilog
 xsim --noieeewarnings axis_off_probe -tclbatch ../../../../capture_vcd.tcl -wdb hls-capture.wdb
 cd ../../../..
-python render_wave.py probe/solution1/sim/verilog/hls-cosim.vcd ../docs/waves
+python render_wave.py probe/solution1/sim/verilog/hls-cosim.vcd ../build/waves
 ~~~
 
 - `probe_sim.tcl` 会重建 `hls/probe`，这是生成目录；不要把其他文件放在里面。
